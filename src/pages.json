@@ -1,0 +1,65 @@
+{
+	"pages": [
+		{
+			"path": "pages/home/home",
+			"style": {
+				"navigationStyle": "custom",
+				"navigationBarTitleText": "首页"
+			}
+		},
+		{
+			"path": "pages/me/me",
+			"style": {
+				"navigationStyle": "custom",
+				"navigationBarTitleText": "我的"
+			}
+		},
+		{
+			"path": "pages/station/overview",
+			"style": {
+				"navigationStyle": "custom",
+				"navigationBarTitleText": "站点概览"
+			}
+		},
+		{
+			"path": "pages/station/workorders",
+			"style": {
+				"navigationStyle": "custom",
+				"navigationBarTitleText": "工单管理"
+			}
+		},
+		{
+			"path": "pages/station/analysis",
+			"style": {
+				"navigationStyle": "custom",
+				"navigationBarTitleText": "数据分析"
+			}
+		}
+	],
+	"globalStyle": {
+		"navigationBarTextStyle": "black",
+		"navigationBarTitleText": "光储充管理",
+		"navigationBarBackgroundColor": "#F8F8F8",
+		"backgroundColor": "#F8F8F8"
+	},
+	"tabBar": {
+		"color": "#94a3b8",
+		"selectedColor": "#0f7ae6",
+		"backgroundColor": "#ffffff",
+		"borderStyle": "white",
+		"list": [
+			{
+				"pagePath": "pages/home/home",
+				"text": "首页",
+				"iconPath": "static/tabbar/home.png",
+				"selectedIconPath": "static/tabbar/home-active.png"
+			},
+			{
+				"pagePath": "pages/me/me",
+				"text": "我的",
+				"iconPath": "static/tabbar/me.png",
+				"selectedIconPath": "static/tabbar/me-active.png"
+			}
+		]
+	}
+}
