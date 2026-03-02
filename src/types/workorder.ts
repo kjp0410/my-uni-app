@@ -47,8 +47,8 @@ export const priorityConfig: Record<WorkOrderPriority, { label: string; color: s
 
 // Status display config
 export const statusConfig: Record<WorkOrderStatus, { label: string; color: string; bgColor: string }> = {
-    pending: { label: '待确认', color: '#d97706', bgColor: 'rgba(245, 158, 11, 0.15)' },
+    pending: { label: '待确认', color: '#f59e0b', bgColor: 'rgba(245, 158, 11, 0.15)' },
     processing: { label: '处理中', color: '#2563eb', bgColor: 'rgba(59, 130, 246, 0.15)' },
-    completed: { label: '已处理', color: '#16a34a', bgColor: 'rgba(34, 197, 94, 0.15)' },
+    completed: { label: '已处理', color: '#10b981', bgColor: 'rgba(16, 185, 129, 0.15)' },
     cancelled: { label: '已取消', color: '#9ca3af', bgColor: 'rgba(156, 163, 175, 0.15)' }
 };

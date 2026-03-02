@@ -3,7 +3,7 @@ import type { Station, Alarm } from '@/types';
 export const stations: Station[] = [
   {
     id: '1',
-    name: '上海张江光储充示范站',
+    name: '上海张江高科技园区',
     address: '上海市浦东新区张江高科技园区祖冲之路2288号',
     status: 'online',
     pvPower: '500 kWp',
@@ -13,11 +13,11 @@ export const stations: Station[] = [
     coordinates: { x: 85, y: 45 },
     lat: 31.2304,
     lng: 121.4737,
-    config: { hasPV: true, hasESS: true, hasEVSE: true }
+    config: { hasPV: true, hasESS: true, hasEVSE: true, hasBuildingLoad: true }
   },
   {
     id: '2',
-    name: '北京望京光储电站',
+    name: '北京望京科技创业园',
     address: '北京市朝阳区望京科技园利泽西街7号',
     status: 'online',
     pvPower: '300 kWp',
@@ -27,11 +27,11 @@ export const stations: Station[] = [
     coordinates: { x: 70, y: 20 },
     lat: 39.9847,
     lng: 116.4761,
-    config: { hasPV: true, hasESS: true, hasEVSE: false }
+    config: { hasPV: true, hasESS: true, hasEVSE: false, hasBuildingLoad: true }
   },
   {
     id: '3',
-    name: '深圳南山光伏电站',
+    name: '深圳南山软件产业基地',
     address: '深圳市南山区科技园南区高新南一道008号',
     status: 'alarm',
     pvPower: '800 kWp',
@@ -41,11 +41,11 @@ export const stations: Station[] = [
     coordinates: { x: 75, y: 85 },
     lat: 22.5431,
     lng: 114.0579,
-    config: { hasPV: true, hasESS: false, hasEVSE: false }
+    config: { hasPV: true, hasESS: false, hasEVSE: false, hasBuildingLoad: true }
   },
   {
     id: '4',
-    name: '杭州西湖光储充站',
+    name: '杭州西湖数字娱乐产业园',
     address: '杭州市西湖区文三路90号',
     status: 'online',
     pvPower: '200 kWp',
@@ -55,11 +55,11 @@ export const stations: Station[] = [
     coordinates: { x: 80, y: 55 },
     lat: 30.2741,
     lng: 120.1551,
-    config: { hasPV: true, hasESS: true, hasEVSE: true }
+    config: { hasPV: true, hasESS: true, hasEVSE: true, hasBuildingLoad: true }
   },
   {
     id: '5',
-    name: '成都高新光储站',
+    name: '成都高新天府软件园',
     address: '成都市高新区天府大道北段1700号',
     status: 'online',
     pvPower: '150 kWp',
@@ -69,11 +69,11 @@ export const stations: Station[] = [
     coordinates: { x: 35, y: 55 },
     lat: 30.5728,
     lng: 104.0668,
-    config: { hasPV: true, hasESS: true, hasEVSE: false }
+    config: { hasPV: true, hasESS: true, hasEVSE: false, hasBuildingLoad: true }
   },
   {
     id: '6',
-    name: '广州天河光伏站',
+    name: '广州天河智慧城',
     address: '广州市天河区珠江新城华夏路30号',
     status: 'offline',
     pvPower: '600 kWp',
@@ -83,7 +83,7 @@ export const stations: Station[] = [
     coordinates: { x: 70, y: 80 },
     lat: 23.1291,
     lng: 113.2644,
-    config: { hasPV: true, hasESS: false, hasEVSE: false }
+    config: { hasPV: true, hasESS: false, hasEVSE: false, hasBuildingLoad: true }
   }
 ];
 
@@ -286,7 +286,7 @@ interface StationOverviewDataType {
 // 站点概览数据（站点1作为默认）
 export const stationOverviewData: StationOverviewDataType = {
   site_info: {
-    name: "上海张江光储充示范站",
+    name: "上海张江高科技园区",
     status: "normal",
     design_capacity: { pv_kwp: 500, ess_capacity_kwh: 1000, ess_power_kw: 200, charger_count: 10 },
     environment: { weather: "sunny", irradiance: 920, temperature: 26 }
@@ -309,27 +309,27 @@ export const stationOverviewData: StationOverviewDataType = {
 const stationOverviewDataMap: Record<string, StationOverviewDataType> = {
   '1': stationOverviewData,
   '2': {
-    site_info: { name: "北京望京光储电站", status: "normal" as const, design_capacity: { pv_kwp: 300, ess_capacity_kwh: 600, ess_power_kw: 100, charger_count: 0 }, environment: { weather: "cloudy" as const, irradiance: 650, temperature: 18 } },
+    site_info: { name: "北京望京科技创业园", status: "normal" as const, design_capacity: { pv_kwp: 300, ess_capacity_kwh: 600, ess_power_kw: 100, charger_count: 0 }, environment: { weather: "cloudy" as const, irradiance: 650, temperature: 18 } },
     realtime_flow: { pv: { power_kw: 168.5, daily_energy_kwh: 720.3, status: "generating" as const, pr_value: 88.6, inverter_online: 3, inverter_total: 3 }, grid: { power_kw: 32.5, daily_import_kwh: 45.0, daily_export_kwh: 120.0, status: "exporting" as const }, ess: { power_kw: 136.0, soc: 45, soh: 97, status: "discharging" as const, temp_max: 28, temp_min: 24, strategy: "peak_shaving" as const }, ev_charger: { power_kw: 0, daily_charged_kwh: 0, active_guns: 0, total_guns: 0, daily_orders: 0, status: "standby" as const } },
     energy_flows: [{ from: "pv", to: "ems", power_kw: 168.5, active: true }, { from: "ess", to: "ems", power_kw: 136.0, active: true }, { from: "ems", to: "grid", power_kw: 32.5, active: true }]
   },
   '3': {
-    site_info: { name: "深圳南山光伏电站", status: "warning" as const, design_capacity: { pv_kwp: 800, ess_capacity_kwh: 0, ess_power_kw: 0, charger_count: 0 }, environment: { weather: "sunny" as const, irradiance: 980, temperature: 32 } },
+    site_info: { name: "深圳南山软件产业基地", status: "warning" as const, design_capacity: { pv_kwp: 800, ess_capacity_kwh: 0, ess_power_kw: 0, charger_count: 0 }, environment: { weather: "sunny" as const, irradiance: 980, temperature: 32 } },
     realtime_flow: { pv: { power_kw: 625.8, daily_energy_kwh: 2850.0, status: "generating" as const, pr_value: 85.2, inverter_online: 7, inverter_total: 8 }, grid: { power_kw: 625.8, daily_import_kwh: 0, daily_export_kwh: 2850.0, status: "exporting" as const }, ess: { power_kw: 0, soc: 0, soh: 0, status: "standby" as const, temp_max: 0, temp_min: 0, strategy: "peak_shaving" as const }, ev_charger: { power_kw: 0, daily_charged_kwh: 0, active_guns: 0, total_guns: 0, daily_orders: 0, status: "standby" as const } },
     energy_flows: [{ from: "pv", to: "ems", power_kw: 625.8, active: true }, { from: "ems", to: "grid", power_kw: 625.8, active: true }]
   },
   '4': {
-    site_info: { name: "杭州西湖光储充站", status: "normal" as const, design_capacity: { pv_kwp: 200, ess_capacity_kwh: 500, ess_power_kw: 100, charger_count: 8 }, environment: { weather: "cloudy" as const, irradiance: 580, temperature: 22 } },
+    site_info: { name: "杭州西湖数字娱乐产业园", status: "normal" as const, design_capacity: { pv_kwp: 200, ess_capacity_kwh: 500, ess_power_kw: 100, charger_count: 8 }, environment: { weather: "cloudy" as const, irradiance: 580, temperature: 22 } },
     realtime_flow: { pv: { power_kw: 95.2, daily_energy_kwh: 420.5, status: "generating" as const, pr_value: 90.1, inverter_online: 2, inverter_total: 2 }, grid: { power_kw: 15.8, daily_import_kwh: 85.0, daily_export_kwh: 25.0, status: "importing" as const }, ess: { power_kw: 45.0, soc: 82, soh: 99, status: "discharging" as const, temp_max: 30, temp_min: 26, strategy: "demand_response" as const }, ev_charger: { power_kw: 156.0, daily_charged_kwh: 380.0, active_guns: 5, total_guns: 8, daily_orders: 32, status: "running" as const } },
     energy_flows: [{ from: "pv", to: "ems", power_kw: 95.2, active: true }, { from: "ess", to: "ems", power_kw: 45.0, active: true }, { from: "grid", to: "ems", power_kw: 15.8, active: true }, { from: "ems", to: "ev_charger", power_kw: 156.0, active: true }]
   },
   '5': {
-    site_info: { name: "成都高新光储站", status: "normal" as const, design_capacity: { pv_kwp: 150, ess_capacity_kwh: 300, ess_power_kw: 60, charger_count: 0 }, environment: { weather: "rainy" as const, irradiance: 320, temperature: 20 } },
+    site_info: { name: "成都高新天府软件园", status: "normal" as const, design_capacity: { pv_kwp: 150, ess_capacity_kwh: 300, ess_power_kw: 60, charger_count: 0 }, environment: { weather: "rainy" as const, irradiance: 320, temperature: 20 } },
     realtime_flow: { pv: { power_kw: 35.8, daily_energy_kwh: 180.0, status: "generating" as const, pr_value: 75.2, inverter_online: 2, inverter_total: 2 }, grid: { power_kw: 24.2, daily_import_kwh: 120.0, daily_export_kwh: 15.0, status: "importing" as const }, ess: { power_kw: 60.0, soc: 35, soh: 96, status: "discharging" as const, temp_max: 26, temp_min: 22, strategy: "backup" as const }, ev_charger: { power_kw: 0, daily_charged_kwh: 0, active_guns: 0, total_guns: 0, daily_orders: 0, status: "standby" as const } },
     energy_flows: [{ from: "pv", to: "ems", power_kw: 35.8, active: true }, { from: "ess", to: "ems", power_kw: 60.0, active: true }, { from: "grid", to: "ems", power_kw: 24.2, active: true }]
   },
   '6': {
-    site_info: { name: "广州天河光伏站", status: "fault" as const, design_capacity: { pv_kwp: 600, ess_capacity_kwh: 0, ess_power_kw: 0, charger_count: 0 }, environment: { weather: "sunny" as const, irradiance: 890, temperature: 30 } },
+    site_info: { name: "广州天河智慧城", status: "fault" as const, design_capacity: { pv_kwp: 600, ess_capacity_kwh: 0, ess_power_kw: 0, charger_count: 0 }, environment: { weather: "sunny" as const, irradiance: 890, temperature: 30 } },
     realtime_flow: { pv: { power_kw: 0, daily_energy_kwh: 850.0, status: "fault" as const, pr_value: 0, inverter_online: 0, inverter_total: 6 }, grid: { power_kw: 0, daily_import_kwh: 0, daily_export_kwh: 850.0, status: "idle" as const }, ess: { power_kw: 0, soc: 0, soh: 0, status: "standby" as const, temp_max: 0, temp_min: 0, strategy: "peak_shaving" as const }, ev_charger: { power_kw: 0, daily_charged_kwh: 0, active_guns: 0, total_guns: 0, daily_orders: 0, status: "standby" as const } },
     energy_flows: []
   }
@@ -641,4 +641,32 @@ const stationDeviceDataMap: Record<string, typeof deviceAnalysisData> = {
 // 根据站点ID获取设备分析数据
 export const getStationDeviceData = (stationId: string) => {
   return stationDeviceDataMap[stationId] || deviceAnalysisData;
+};
+
+import type { BuildingMeterData } from '@/types/station';
+
+export const getBuildingMeterData = (stationId: string): BuildingMeterData => {
+  const fin = getStationFinancialData(stationId);
+  const tariff = 0.92;
+
+  const genData = (rev: number, fallbackPower: number) => {
+    const savings = rev || 0;
+    const supplyKwh = Math.round(savings / tariff);
+    const gridMeterKwh = Math.round(supplyKwh * 0.4);
+    const internalMeterKwh = gridMeterKwh + supplyKwh;
+    return {
+      gridMeterKwh,
+      internalMeterKwh,
+      supplyKwh,
+      tariff,
+      savingsYuan: savings
+    };
+  };
+
+  return {
+    realtimePowerKw: 168.4,
+    daily: genData(fin.revenueBreakdown.daily.pvSelfUseSavings, 100),
+    monthly: genData(fin.revenueBreakdown.monthly.pvSelfUseSavings, 3000),
+    yearly: genData(fin.revenueBreakdown.yearly.pvSelfUseSavings, 36000),
+  };
 };

@@ -347,7 +347,7 @@ const formatTimeAgo = (iso: string) => {
   border-radius: 8rpx;
   font-weight: 500;
 }
-.mini-tag.status.pending { background: #FFFBEB; color: #D97706; }
+.mini-tag.status.pending { background: #FFFBEB; color: #f59e0b; }
 .mini-tag.status.processing { background: #EFF6FF; color: #3B82F6; }
 .mini-tag.priority.urgent { color: #EF4444; }
 .mini-tag.priority.high { color: #F59E0B; }

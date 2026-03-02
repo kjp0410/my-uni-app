@@ -3,6 +3,7 @@ export interface StationConfig {
     hasPV: boolean;
     hasESS: boolean;
     hasEVSE: boolean;
+    hasBuildingLoad?: boolean; // 是否对周边楼宇/工厂供电
 }
 
 export interface Station {

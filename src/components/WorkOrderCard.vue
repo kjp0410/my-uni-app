@@ -237,7 +237,7 @@ const handleComplete = () => {
 
 .status-badge.pending {
   background: rgba(245, 158, 11, 0.15);
-  color: #d97706;
+  color: #f59e0b;
 }
 
 .status-badge.processing {
@@ -246,8 +246,8 @@ const handleComplete = () => {
 }
 
 .status-badge.completed {
-  background: rgba(34, 197, 94, 0.15);
-  color: #16a34a;
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
 }
 
 .action-area {

@@ -38,13 +38,64 @@
         </view>
       </view>
 
+      <!-- Carbon Analysis Summary Card -->
+      <view class="glass-panel carbon-summary-card">
+         <view class="carbon-summary-header">
+            <Icon name="energy_savings_leaf" custom-class="carbon-icon" />
+            <text class="panel-title" style="margin-bottom: 0;">碳排分析概览</text>
+         </view>
+         <view class="carbon-summary-grid">
+            <view class="c-sum-item">
+               <text class="c-sum-label">单位能耗碳排放</text>
+               <view class="c-sum-val-row">
+                  <text class="c-sum-val highlight">0.35</text>
+                  <text class="c-sum-unit">tCO₂e/tce</text>
+               </view>
+            </view>
+            <view class="c-sum-item">
+               <text class="c-sum-label">当年综合能耗</text>
+               <view class="c-sum-val-row">
+                  <text class="c-sum-val">1.2</text>
+                  <text class="c-sum-unit">万tce</text>
+               </view>
+            </view>
+            <view class="c-sum-item">
+               <text class="c-sum-label">非化石能源占比</text>
+               <view class="c-sum-val-row">
+                  <text class="c-sum-val green">85</text>
+                  <text class="c-sum-unit">%</text>
+               </view>
+            </view>
+         </view>
+      </view>
+
       <!-- 2. Energy Flow Topology -->
       <view class="glass-panel topology-card">
         <text class="panel-title">能量流拓扑</text>
         
         <view class="topo-container">
-           <!-- Top Row: PV & ESS -->
-           <view class="topo-row top-row" :class="{'center-single': !config.hasPV || !config.hasESS}">
+           <!-- Top Row: Sources (PV & Grid) -->
+           <view class="topo-row top-row" :class="{'center-single': !config.hasPV}">
+              <!-- Grid Card (Moved to top) -->
+              <view class="topo-card light-green">
+                 <view class="card-inner">
+                    <view class="icon-section">
+                       <Icon name="electrical_services" custom-class="grid-icon" />
+                    </view>
+                    <text class="card-title">电网 Grid</text>
+                    <text class="main-val">{{ flowData.grid }} <text class="unit">kW</text></text>
+                    <text class="sub-val">购{{ gridMetrics.todayBuy }}/售{{ gridMetrics.todaySell }}</text>
+                    <text class="status-val text-green">{{ gridMetrics.status }}</text>
+                 </view>
+                 
+                 <!-- Connection Line (Down to Bus) -->
+                 <view class="line-container vertical down">
+                    <view class="dashed-line green"></view>
+                    <view class="particle green" :class="gridMetrics.status.includes('购') ? 'flow-down' : 'flow-up'"></view>
+                    <text class="line-label green">{{ gridMetrics.status.includes('购') ? '↓' : '↑' }} {{ flowData.grid }}kW</text>
+                 </view>
+              </view>
+
               <!-- PV Card -->
               <view class="topo-card light-green" v-if="config.hasPV">
                  <view class="card-inner">
@@ -64,30 +115,6 @@
                     <text class="line-label green">{{ flowData.pv }}kW ↓</text>
                  </view>
               </view>
-
-              <!-- ESS Card -->
-              <view class="topo-card light-blue" v-if="config.hasESS">
-                 <view class="card-inner">
-                    <view class="icon-section">
-                       <Icon name="battery_full" custom-class="ess-icon" />
-                    </view>
-                    <text class="card-title">储能 ESS</text>
-                    <text class="main-val">{{ batteryMetrics.soc }}<text class="unit">%</text></text>
-                    <text class="sub-val">{{ batteryMetrics.power }} kW</text>
-                    <text class="status-val text-blue">{{ batteryMetrics.status }}</text>
-                 </view>
-
-                 <!-- Connection Line (Bidirectional) -->
-                 <view class="line-container vertical down">
-                    <view class="dashed-line blue"></view>
-                    <!-- Particle Direction based on power flow (charge/discharge) -->
-                    <!-- Charge: Bus -> ESS (Up), Discharge: ESS -> Bus (Down) -->
-                    <view class="particle blue" :class="batteryMetrics.status.includes('充电') ? 'flow-up' : 'flow-down'"></view>
-                    <text class="line-label blue">
-                       {{ batteryMetrics.status.includes('充电') ? '↑' : '↓' }} {{ batteryMetrics.power }}kW
-                    </text>
-                 </view>
-              </view>
            </view>
 
            <!-- Middle Row: EMS Bus -->
@@ -103,35 +130,33 @@
               </view>
            </view>
 
-           <!-- Bottom Row: Grid & EVSE -->
-           <view class="topo-row bottom-row" :class="{'center-single': !config.hasEVSE}">
-              <!-- Grid Card -->
-              <view class="topo-card light-green">
+           <!-- Bottom Row: Loads & Storage (ESS, EVSE, Building) -->
+           <view class="topo-row bottom-row" :class="{'center-single': !config.hasESS && !config.hasEVSE}">
+              <!-- ESS Card (Moved to bottom) -->
+              <view class="topo-card light-blue" v-if="config.hasESS">
                  <!-- Connection Line (Up to Bus) -->
-                 <!-- Grid Import: Grid -> Bus (Up). Export: Bus -> Grid (Down) -->
                  <view class="line-container vertical up">
-                    <view class="dashed-line green"></view>
-                    <view class="particle green" :class="gridMetrics.status.includes('购') ? 'flow-up' : 'flow-down'"></view>
-                    <text class="line-label green bottom-label">
-                       {{ gridMetrics.status.includes('购') ? '↑' : '↓' }} {{ flowData.grid }}kW
+                    <view class="dashed-line blue"></view>
+                    <view class="particle blue" :class="batteryMetrics.status.includes('充电') ? 'flow-down' : 'flow-up'"></view>
+                    <text class="line-label blue bottom-label">
+                       {{ batteryMetrics.status.includes('充电') ? '↓' : '↑' }} {{ batteryMetrics.power }}kW
                     </text>
                  </view>
-
+                 
                  <view class="card-inner">
                     <view class="icon-section">
-                       <Icon name="electrical_services" custom-class="grid-icon" />
+                       <Icon name="battery_full" custom-class="ess-icon" />
                     </view>
-                    <text class="card-title">电网 Grid</text>
-                    <text class="main-val">{{ flowData.grid }} <text class="unit">kW</text></text>
-                    <text class="sub-val">购{{ gridMetrics.todayBuy }}/售{{ gridMetrics.todaySell }}</text>
-                    <text class="status-val text-green">{{ gridMetrics.status }}</text>
+                    <text class="card-title">储能 ESS</text>
+                    <text class="main-val">{{ batteryMetrics.soc }}<text class="unit">%</text></text>
+                    <text class="sub-val">{{ batteryMetrics.power }} kW</text>
+                    <text class="status-val text-blue">{{ batteryMetrics.status }}</text>
                  </view>
               </view>
 
               <!-- EVSE Card -->
               <view class="topo-card light-green" v-if="config.hasEVSE">
                  <!-- Connection Line (Up to Bus) -->
-                 <!-- Load is always Bus -> EVSE (Down) relative to Bus, but visually line is above card -->
                  <view class="line-container vertical up">
                     <view class="dashed-line green"></view>
                     <view class="particle green flow-down"></view>
@@ -146,6 +171,26 @@
                     <text class="main-val">{{ chargerMetrics.power }} <text class="unit">kW</text></text>
                     <text class="sub-val">{{ chargerMetrics.todayCharge }} kWh/日</text>
                     <text class="status-val text-green">{{ chargerMetrics.activeCount }}/{{ chargerMetrics.totalCount }}枪</text>
+                 </view>
+              </view>
+
+              <!-- Building Load Card (Always present) -->
+              <view class="topo-card light-orange">
+                 <!-- Connection Line (Up to Bus) -->
+                 <view class="line-container vertical up">
+                    <view class="dashed-line orange"></view>
+                    <view class="particle orange flow-down"></view>
+                    <text class="line-label orange bottom-label">↓ {{ buildingData.realtimePowerKw }}kW</text>
+                 </view>
+
+                 <view class="card-inner">
+                    <view class="icon-section">
+                       <Icon name="domain" custom-class="building-icon" />
+                    </view>
+                    <text class="card-title">楼宇 Load</text>
+                    <text class="main-val">{{ buildingData.realtimePowerKw }} <text class="unit">kW</text></text>
+                    <text class="sub-val">{{ buildingData.daily.internalMeterKwh }} kWh/日</text>
+                    <text class="status-val text-orange">供电中</text>
                  </view>
               </view>
            </view>
@@ -252,6 +297,30 @@
             </view>
          </view>
 
+         <!-- Card 5: Building Supply (Always enabled) -->
+         <view class="glass-panel detail-card">
+            <view class="card-header-sm">
+               <Icon name="domain" custom-class="building-icon" />
+               <text class="card-name">建筑供电</text>
+            </view>
+             <view class="metric-row">
+               <text class="label">供电功率</text>
+               <text class="val">{{ buildingData.realtimePowerKw }} <text class="unit">kW</text></text>
+            </view>
+             <view class="metric-row">
+               <text class="label">内侧电表</text>
+               <text class="val">{{ buildingData.daily.internalMeterKwh }} <text class="unit">kWh</text></text>
+            </view>
+             <view class="metric-row">
+               <text class="label">电网侧电表</text>
+               <text class="val">{{ buildingData.daily.gridMeterKwh }} <text class="unit">kWh</text></text>
+            </view>
+             <view class="metric-row end">
+               <text class="label">今日节省</text>
+               <text class="val" style="color:#f97316;">¥{{ buildingData.daily.savingsYuan }}</text>
+            </view>
+         </view>
+
       </view>
 
        <view class="bottom-spacer"></view>
@@ -263,6 +332,7 @@
 import { ref, onMounted, computed } from 'vue';
 import StationLayout from '@/components/StationLayout.vue';
 import { useStationData } from '@/composables/useStationConfig';
+import { getBuildingMeterData } from '@/mockData';
 import Icon from '@/components/Icon.vue';
 
 const stationId = ref('883-21'); // Default
@@ -286,8 +356,12 @@ const activeDetailCount = computed(() => {
   if (config.value.hasPV) count++;
   if (config.value.hasESS) count++;
   if (config.value.hasEVSE) count++;
+  count++; // Building load is always present
   return count;
 });
+
+// 建筑电表数据
+const buildingData = computed(() => getBuildingMeterData(stationId.value));
 
 const gridClass = computed(() => {
   const count = activeDetailCount.value;
@@ -366,10 +440,10 @@ onMounted(() => {
   display: flex;
   align-items: center;
   gap: 8rpx;
-  background: rgba(34, 197, 94, 0.1);
+  background: rgba(16, 185, 129, 0.1);
   padding: 8rpx 20rpx;
   border-radius: 100rpx;
-  color: #16A34A;
+  color: #10b981;
   font-size: 24rpx;
   font-weight: 600;
 }
@@ -401,9 +475,9 @@ onMounted(() => {
   font-weight: 500;
 }
 
-.info-pill.yellow { background: #FFFBEB; color: #D97706; }
+.info-pill.yellow { background: #FFFBEB; color: #f59e0b; }
 .info-pill.blue { background: #EFF6FF; color: #3B82F6; }
-.info-pill.green { background: #F0FDF4; color: #16A34A; }
+.info-pill.green { background: #F0FDF4; color: #10b981; }
 .info-pill.gray { background: #F1F5F9; color: #64748B; }
 
 .info-pill .icon { font-size: 32rpx; }
@@ -428,9 +502,9 @@ onMounted(() => {
 
 .topo-row {
   display: flex;
-  justify-content: space-between;
-  padding: 0 40rpx;
-  gap: 32rpx;
+  justify-content: center;
+  padding: 0 16rpx;
+  gap: 16rpx;
 }
 
 .topo-row.center-single {
@@ -447,9 +521,9 @@ onMounted(() => {
 
 /* Base Card Style */
 .topo-card {
-  flex: 0 0 250rpx;
-  width: 250rpx;
-  border-radius: 28rpx;
+  flex: 1;
+  min-width: 0;
+  border-radius: 20rpx;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -460,7 +534,7 @@ onMounted(() => {
 .topo-card.light-blue { background: #F0F9FF; }
 
 .card-inner {
-  padding: 24rpx 16rpx;
+  padding: 20rpx 8rpx;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -475,9 +549,9 @@ onMounted(() => {
   margin-bottom: 8rpx;
 }
 .pv-icon { color: #f59e0b; }
-.ess-icon { color: #06b6d4; }
+.ess-icon { color: #3b82f6; }
 .grid-icon { color: #64748b; }
-.ev-icon { color: #22c55e; }
+.ev-icon { color: #10b981; }
 
 /* Text */
 .card-title {
@@ -509,8 +583,8 @@ onMounted(() => {
   font-size: 22rpx;
   font-weight: 600;
 }
-.text-green { color: #22c55e; }
-.text-blue { color: #06b6d4; }
+.text-green { color: #10b981; }
+.text-blue { color: #3b82f6; }
 
 /* EMS Bus */
 .ems-bus-card {
@@ -586,8 +660,8 @@ onMounted(() => {
   border-left: 4rpx dashed;
   opacity: 0.5;
 }
-.dashed-line.green { border-color: #22c55e; }
-.dashed-line.blue { border-color: #06b6d4; }
+.dashed-line.green { border-color: #10b981; }
+.dashed-line.blue { border-color: #3b82f6; }
 
 /* Particle */
 .particle {
@@ -597,8 +671,8 @@ onMounted(() => {
   border-radius: 50%;
   background: currentColor;
 }
-.particle.green { color: #22c55e; box-shadow: 0 0 6rpx #22c55e; }
-.particle.blue { color: #06b6d4; box-shadow: 0 0 6rpx #06b6d4; }
+.particle.green { color: #10b981; box-shadow: 0 0 6rpx #10b981; }
+.particle.blue { color: #3b82f6; box-shadow: 0 0 6rpx #3b82f6; }
 
 /* Animations */
 @keyframes flowDown {
@@ -635,13 +709,13 @@ onMounted(() => {
   z-index: 2;
   box-shadow: 0 2rpx 4rpx rgba(0,0,0,0.05); 
 }
-.line-label.green { color: #22c55e; }
-.line-label.blue { color: #06b6d4; }
+.line-label.green { color: #10b981; }
+.line-label.blue { color: #3b82f6; }
 
 /* Position label */
 /* Move labels closer to their source cards to avoid bus overlap */
-.vertical.down .line-label { top: 35%; transform: translate(0, -50%); }
-.vertical.up .line-label { top: 65%; transform: translate(0, -50%); }
+.vertical.down .line-label { top: 35%; transform: translate(-50%, -50%); left: 50%; }
+.vertical.up .line-label { top: 65%; transform: translate(-50%, -50%); left: 50%; }
 
 .ems-bus-card { margin: 0; }
 
@@ -686,7 +760,7 @@ onMounted(() => {
 }
 .card-name { font-size: 28rpx; font-weight: 700; color: #0F172A; }
 .icon.grid-icon { color: #64748B; transform: rotate(90deg); }
-.icon.ev-icon { color: #16A34A; }
+.icon.ev-icon { color: #10b981; }
 .icon.pv-icon { color: #F59E0B; }
 .icon.ess-icon { color: #3B82F6; }
 
@@ -705,7 +779,7 @@ onMounted(() => {
 }
 
 .status-text { font-weight: 600; }
-.status-text.green { color: #16A34A; }
+.status-text.green { color: #10b981; }
 
 .metric-row {
   display: flex;
@@ -726,6 +800,69 @@ onMounted(() => {
   border-radius: 8rpx;
 }
 
+.building-icon { color: #f97316; }
+
+/* Building / Orange theme */
+.topo-card.light-orange { background: #FFF7ED; }
+.dashed-line.orange { border-color: #f97316; }
+.particle.orange { color: #f97316; box-shadow: 0 0 6rpx #f97316; }
+.line-label.orange { color: #f97316; }
+.text-orange { color: #f97316; }
+
 .bottom-spacer { height: 100rpx; }
 .icon { font-family: 'Material Symbols Outlined'; }
+
+/* Carbon Summary Card */
+.carbon-summary-header {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 24rpx;
+}
+.carbon-icon {
+  color: #10b981;
+  font-size: 36rpx;
+}
+.carbon-summary-grid {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f8fafc;
+  padding: 24rpx;
+  border-radius: 20rpx;
+}
+.c-sum-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+  flex: 1;
+}
+.c-sum-item:not(:last-child) {
+  border-right: 1px solid #e2e8f0;
+  margin-right: 16rpx;
+}
+.c-sum-label {
+  font-size: 20rpx;
+  color: #64748b;
+}
+.c-sum-val-row {
+  display: flex;
+  align-items: baseline;
+  gap: 4rpx;
+}
+.c-sum-val {
+  font-size: 36rpx;
+  font-weight: 800;
+  color: #0f172a;
+}
+.c-sum-val.highlight {
+  color: #0f172a;
+}
+.c-sum-val.green {
+  color: #10b981;
+}
+.c-sum-unit {
+  font-size: 18rpx;
+  color: #94a3b8;
+}
 </style>

@@ -567,8 +567,8 @@ onMounted(() => {
 }
 
 .filter-chip.active.critical {
-  background: #dc2626;
-  border-color: #dc2626;
+  background: #ef4444;
+  border-color: #ef4444;
 }
 
 .filter-chip.active.warning {
@@ -663,12 +663,12 @@ onMounted(() => {
 
 .alarm-level-badge.critical {
   background: rgba(239, 68, 68, 0.15);
-  color: #dc2626;
+  color: #ef4444;
 }
 
 .alarm-level-badge.warning {
   background: rgba(245, 158, 11, 0.15);
-  color: #d97706;
+  color: #f59e0b;
 }
 
 .alarm-level-badge.info {
@@ -762,10 +762,10 @@ onMounted(() => {
   align-items: center;
   gap: 6rpx;
   padding: 8rpx 16rpx;
-  background: rgba(34, 197, 94, 0.1);
+  background: rgba(16, 185, 129, 0.1);
   border-radius: 100rpx;
   font-size: 24rpx;
-  color: #16a34a;
+  color: #10b981;
 }
 
 .resolved-badge .icon {

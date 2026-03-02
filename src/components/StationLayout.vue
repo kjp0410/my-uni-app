@@ -35,7 +35,6 @@
           @click="navigateTo(tab.path)"
         >
           <view v-if="isActive(tab.path)" class="active-indicator"></view>
-          <Icon :name="tab.icon" custom-class="nav-icon" :class="{ filled: isActive(tab.path) }" />
           <text class="nav-label" :class="{ 'font-bold': isActive(tab.path) }">{{ tab.label }}</text>
         </view>
       </view>
@@ -54,9 +53,9 @@ interface StationLayoutProps {
 }
 
 interface TabItem {
+  id: string;
   label: string;
   path: string;
-  icon: string;
 }
 
 const props = withDefaults(defineProps<StationLayoutProps>(), {
@@ -66,10 +65,25 @@ const props = withDefaults(defineProps<StationLayoutProps>(), {
 });
 
 const tabs = computed<TabItem[]>(() => [
-  { label: '概览', path: `/pages/station/overview?id=${props.stationId}`, icon: 'grid_view' },
-  { label: '工单', path: `/pages/station/workorders?id=${props.stationId}`, icon: 'assignment' },
-  { label: '分析', path: `/pages/station/analysis?id=${props.stationId}`, icon: 'analytics' },
+  { id: 'overview', label: '概览', path: `/pages/station/overview?id=${props.stationId}` },
+  { id: 'workorders', label: '工单', path: `/pages/station/workorders?id=${props.stationId}` },
+  { id: 'analysis', label: '分析', path: `/pages/station/analysis?id=${props.stationId}` },
 ]);
+
+const getNavIcon = (id: string, active: boolean) => {
+  const color = active ? '%230f7ae6' : '%2394a3b8';
+  
+  if (id === 'overview') {
+    return `data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' height='24' viewBox='0 -960 960 960' width='24' fill='${color}'%3E%3Cpath d='M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm0-80h560v-560H200v560Zm40-280h160v-160H240v160Zm240 0h240v-160H480v160ZM240-240h160v-160H240v160Zm240 0h240v-160H480v160Z'/%3E%3C/svg%3E`;
+  }
+  if (id === 'workorders') {
+    return `data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' height='24' viewBox='0 -960 960 960' width='24' fill='${color}'%3E%3Cpath d='M320-240h400v-80H320v80Zm0-160h400v-80H320v80Zm0-160h400v-80H320v80ZM240-240q-17 0-28.5-11.5T200-280q0-17 11.5-28.5T240-320q17 0 28.5 11.5T280-280q0 17-11.5 28.5T240-240Zm0-160q-17 0-28.5-11.5T200-440q0-17 11.5-28.5T240-480q17 0 28.5 11.5T280-440q0 17-11.5 28.5T240-400Zm0-160q-17 0-28.5-11.5T200-600q0-17 11.5-28.5T240-640q17 0 28.5 11.5T280-600q0 17-11.5 28.5T240-560Z'/%3E%3C/svg%3E`;
+  }
+  if (id === 'analysis') {
+    return `data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' height='24' viewBox='0 -960 960 960' width='24' fill='${color}'%3E%3Cpath d='M280-280h80v-200h-80v200Zm160 0h80v-400h-80v400Zm160 0h80v-280h-80v280ZM200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm0-80h560v-560H200v560Zm0-560v560-560Z'/%3E%3C/svg%3E`;
+  }
+  return '';
+};
 
 // 获取当前页面路径
 const currentPath = computed(() => {
@@ -241,7 +255,7 @@ const navigateTo = (path: string) => {
   display: flex;
   justify-content: space-around;
   align-items: center;
-  height: 112rpx;
+  height: 100rpx;
 }
 
 .nav-item {
@@ -264,27 +278,20 @@ const navigateTo = (path: string) => {
 .active-indicator {
   position: absolute;
   top: 0;
-  width: 80rpx;
-  height: 4rpx;
+  width: 56rpx;
+  height: 6rpx;
   background: #0f7ae6;
-  border-radius: 0 0 4rpx 4rpx;
-}
-
-.nav-icon {
-  font-family: 'Material Symbols Outlined';
-  font-size: 48rpx;
-}
-
-.nav-icon.filled {
-  font-variation-settings: 'FILL' 1;
+  border-radius: 0 0 6rpx 6rpx;
 }
 
 .nav-label {
-  font-size: 20rpx;
+  font-size: 28rpx;
   font-weight: 500;
+  transition: all 0.3s ease;
 }
 
 .nav-label.font-bold {
-  font-weight: 700;
+  font-weight: 600;
+  font-size: 30rpx;
 }
 </style>

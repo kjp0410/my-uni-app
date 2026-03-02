@@ -238,18 +238,23 @@
           </view>
         </view>
         <scroll-view class="sheet-content" scroll-y :show-scrollbar="false">
-          <view class="message-item critical">
-            <view class="msg-icon critical">
-              <Icon name="warning" />
+          <view 
+            v-for="alarm in alarms" 
+            :key="alarm.id"
+            class="message-item"
+            :class="{ 'critical': alarm.level === 'critical', 'warning': alarm.level === 'warning' }"
+          >
+            <view class="msg-icon" :class="alarm.level">
+              <Icon :name="alarm.level === 'info' ? 'info' : 'warning'" />
             </view>
             <view class="msg-content">
               <view class="msg-header">
-                <text class="msg-title critical">告警信息</text>
-                <text class="msg-time">10分钟前</text>
+                <text class="msg-title" :class="alarm.level">设备告警</text>
+                <text class="msg-time">{{ alarm.time }}</text>
               </view>
-              <text class="msg-text">站点 #883-21 储能单元温度异常升高，请立即检查。</text>
+              <text class="msg-text">{{ alarm.device }} ({{ alarm.code }}): {{ alarm.message }}</text>
             </view>
-            <view class="unread-dot"></view>
+            <view class="unread-dot" v-if="alarm.status === 'pending' || alarm.status === 'processing'"></view>
           </view>
           <view class="message-item">
             <view class="msg-icon info">
@@ -431,6 +436,7 @@ import { ref, computed, onMounted } from 'vue';
 import { useUserStore } from '@/stores/user';
 import LoginModal from '@/components/LoginModal.vue';
 import Icon from '@/components/Icon.vue';
+import { alarms } from '@/mockData';
 
 const userStore = useUserStore();
 
@@ -812,7 +818,7 @@ const submitFeedback = () => {
   backdrop-filter: blur(24px);
   border: 1px solid rgba(239, 68, 68, 0.2);
   border-radius: 32rpx;
-  color: #dc2626;
+  color: #ef4444;
   font-size: 32rpx;
   font-weight: 700;
 }
@@ -907,8 +913,10 @@ const submitFeedback = () => {
 }
 
 .sheet-content {
-  flex: 1;
+  max-height: 65vh;
   padding: 32rpx;
+  padding-bottom: calc(64rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
 }
 
 .sheet-footer {
@@ -974,6 +982,7 @@ const submitFeedback = () => {
   border: 1px solid rgba(255, 255, 255, 0.4);
   border-radius: 24rpx;
   font-size: 28rpx;
+  box-sizing: border-box;
 }
 
 .form-input.disabled {
@@ -1022,11 +1031,18 @@ const submitFeedback = () => {
   backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.4);
   margin-bottom: 24rpx;
+  box-sizing: border-box;
+  width: 100%;
 }
 
 .message-item.critical {
   background: rgba(239, 68, 68, 0.08);
   border-color: rgba(239, 68, 68, 0.15);
+}
+
+.message-item.warning {
+  background: rgba(245, 158, 11, 0.08);
+  border-color: rgba(245, 158, 11, 0.15);
 }
 
 .msg-icon {
@@ -1044,7 +1060,15 @@ const submitFeedback = () => {
 }
 
 .msg-icon.critical .icon {
-  color: #dc2626;
+  color: #ef4444;
+}
+
+.msg-icon.warning {
+  background: rgba(245, 158, 11, 0.15);
+}
+
+.msg-icon.warning .icon {
+  color: #f59e0b;
 }
 
 .msg-icon.info {
@@ -1056,11 +1080,11 @@ const submitFeedback = () => {
 }
 
 .msg-icon.success {
-  background: rgba(34, 197, 94, 0.15);
+  background: rgba(16, 185, 129, 0.15);
 }
 
 .msg-icon.success .icon {
-  color: #16a34a;
+  color: #10b981;
 }
 
 .msg-icon .icon {
@@ -1091,7 +1115,11 @@ const submitFeedback = () => {
 }
 
 .msg-title.critical {
-  color: #dc2626;
+  color: #ef4444;
+}
+
+.msg-title.warning {
+  color: #f59e0b;
 }
 
 .msg-time {
@@ -1309,6 +1337,8 @@ const submitFeedback = () => {
   border-radius: 24rpx;
   padding: 32rpx;
   margin-bottom: 24rpx;
+  box-sizing: border-box;
+  width: 100%;
 }
 
 .ann-header {
@@ -1391,6 +1421,7 @@ const submitFeedback = () => {
   border-radius: 24rpx;
   font-size: 28rpx;
   color: #0f172a;
+  box-sizing: border-box;
 }
 
 .feedback-types {

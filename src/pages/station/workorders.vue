@@ -917,9 +917,9 @@ onLoad((options) => {
 .info-value.medium { color: #3b82f6; }
 .info-value.high { color: #f59e0b; }
 .info-value.urgent { color: #ef4444; }
-.info-value.pending { color: #d97706; }
+.info-value.pending { color: #f59e0b; }
 .info-value.processing { color: #2563eb; }
-.info-value.completed { color: #16a34a; }
+.info-value.completed { color: #10b981; }
 
 .completion-note {
   display: block;

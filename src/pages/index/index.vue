@@ -36,6 +36,6 @@ const title = ref('Hello')
 
 .title {
   font-size: 36rpx;
-  color: #8f8f94;
+  color: #94a3b8;
 }
 </style>

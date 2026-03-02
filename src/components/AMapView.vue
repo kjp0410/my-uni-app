@@ -157,8 +157,8 @@ const markers = computed(() => {
       latitude: lat,
       longitude: lng,
       iconPath,
-      width: 36,
-      height: 36,
+      width: 24,
+      height: 24,
       callout: {
         content: station.name.length > 8 ? station.name.substring(0, 8) + '...' : station.name,
         color: '#334155',
@@ -173,14 +173,17 @@ const markers = computed(() => {
 });
 
 const getMarkerIcon = (status: string) => {
-  // Use correct static assets from /static/markers/
+  const onlineIcon = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Y2lyY2xlIGN4PSIyMCIgY3k9IjIwIiByPSIxNCIgZmlsbD0iIzEwYjk4MSIgb3BhY2l0eT0iMC4yIi8+PGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iOCIgZmlsbD0iIzEwYjk4MSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4=';
+  const alarmIcon = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Y2lyY2xlIGN4PSIyMCIgY3k9IjIwIiByPSIxNCIgZmlsbD0iI2VmNDQ0NCIgb3BhY2l0eT0iMC4yIi8+PGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iOCIgZmlsbD0iI2VmNDQ0NCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4=';
+  const offlineIcon = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Y2lyY2xlIGN4PSIyMCIgY3k9IjIwIiByPSIxNCIgZmlsbD0iIzljYTNhZiIgb3BhY2l0eT0iMC4yIi8+PGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iOCIgZmlsbD0iIzljYTNhZiIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4=';
+
   switch (status) {
     case 'alarm':
-      return '/static/markers/alarm.png';
+      return alarmIcon;
     case 'offline':
-      return '/static/markers/offline.png';
+      return offlineIcon;
     default:
-      return '/static/markers/online.png';
+      return onlineIcon;
   }
 };
 
@@ -444,7 +447,7 @@ onMounted(() => {
 }
 
 .status-online {
-  background: rgba(34, 197, 94, 0.9);
+  background: rgba(16, 185, 129, 0.9);
   color: #fff;
 }
 

@@ -689,7 +689,7 @@ const getStorageUnit = (str?: string) => {
 .chip-online-active {
   background: #dcfce7;
   color: #166534;
-  border: 1px solid #22c55e;
+  border: 1px solid #10b981;
 }
 
 .chip-alarm-active {
@@ -711,7 +711,7 @@ const getStorageUnit = (str?: string) => {
 }
 
 .dot-green {
-  background: #22c55e;
+  background: #10b981;
 }
 
 .dot-red {
@@ -868,7 +868,7 @@ const getStorageUnit = (str?: string) => {
 }
 
 .status-pill.status-online {
-  background: #22C55E;
+  background: #10b981;
   color: #fff;
 }
 .status-pill.status-alarm {
